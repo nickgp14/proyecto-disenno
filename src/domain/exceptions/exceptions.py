@@ -31,3 +31,42 @@ class TopeHorasExcedidoError(DominioError):
 class DisponibilidadInvalidaError(DominioError):
     """Regla: No se puede asignar un bloque no declarado como disponible sin aceptación explícita."""
     pass
+
+
+# ---------------------------------------------------------------------------
+# EXCEPCIONES PARA EL SUBSISTEMA DE MÁQUINAS Y RESERVAS (CASO DE USO 2)
+# ---------------------------------------------------------------------------
+
+class LaboratorioCerradoError(DominioError):
+    """Regla: Solo se puede reservar si hay un turno de asistente activo en esa franja."""
+    pass
+
+
+class MaquinaFueraDeServicioError(DominioError):
+    """Regla: No se puede reservar una máquina marcada como dañada / fuera de servicio."""
+    pass
+
+
+class MaquinaNoEncontradaError(DominioError):
+    """Lanzada cuando la máquina consultada no existe en el repositorio."""
+    pass
+
+
+class DuracionReservaExcedidaError(InvarianteError):
+    """Regla: Una reserva no puede pasar de dos horas."""
+    pass
+
+
+class ReservaActivaDuplicadaError(DominioError):
+    """Regla: Un estudiante no puede tener más de una reserva activa a la vez."""
+    pass
+
+
+class TopeHorasReservaSemanalExcedidoError(DominioError):
+    """Regla: Un estudiante no puede acumular más de seis horas reservadas en una misma semana."""
+    pass
+
+
+class MaquinaOcupadaError(DominioError):
+    """Regla: La máquina ya está reservada por otro estudiante en ese horario."""
+    pass
