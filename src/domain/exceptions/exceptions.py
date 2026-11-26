@@ -70,3 +70,17 @@ class TopeHorasReservaSemanalExcedidoError(DominioError):
 class MaquinaOcupadaError(DominioError):
     """Regla: La máquina ya está reservada por otro estudiante en ese horario."""
     pass
+
+
+# ---------------------------------------------------------------------------
+# EXCEPCIONES PARA EL SUBSISTEMA DE CIERRE DE MES Y PAGOS (CASO DE USO 3)
+# ---------------------------------------------------------------------------
+
+class MesYaCerradoError(DominioError):
+    """Regla: Un mes cerrado no se vuelve a calcular ni se corrige en el sistema."""
+    pass
+
+
+class PeriodoCierreInvalidoError(DominioError):
+    """Regla: Solo se puede cerrar un mes completado."""
+    pass
