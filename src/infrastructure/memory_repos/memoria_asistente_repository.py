@@ -1,4 +1,4 @@
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from src.domain.entities.asistente import Asistente
 from src.domain.ports.asistente_repository import AsistenteRepository
 
@@ -14,6 +14,9 @@ class MemoriaAsistenteRepository(AsistenteRepository):
 
     def guardar(self, asistente: Asistente) -> None:
         self._asistentes[asistente.id] = asistente
+
+    def obtener_todos(self) -> List[Asistente]:
+        return list(self._asistentes.values())
 
     def limpiar(self) -> None:
         """Helper para reiniciar el estado en pruebas."""
