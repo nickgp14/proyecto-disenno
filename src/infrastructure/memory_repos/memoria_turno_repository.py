@@ -31,5 +31,8 @@ class MemoriaTurnoRepository(TurnoRepository):
                     turnos_semana.append(turno)
         return turnos_semana
 
+    def obtener_turnos_por_laboratorio(self, laboratorio_id: str) -> List[Turno]:
+        return [t for t in self._turnos.values() if t.laboratorio_id == laboratorio_id]
+
     def limpiar(self) -> None:
         self._turnos.clear()
