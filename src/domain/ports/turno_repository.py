@@ -34,3 +34,12 @@ class TurnoRepository(ABC):
         (de lunes a domingo según ISO 8601) de la fecha dada.
         """
         pass
+
+    @abstractmethod
+    def obtener_turnos_por_laboratorio(self, laboratorio_id: str) -> List[Turno]:
+        """
+        Recupera todos los turnos asignados para un laboratorio específico.
+        Permite verificar si el laboratorio estará abierto (cubierto por un asistente)
+        durante una franja horaria.
+        """
+        pass
