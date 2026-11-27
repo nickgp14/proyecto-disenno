@@ -1,14 +1,4 @@
-﻿-- IC-6821, persona 2: diseño físico declarativo para SQL Server 2022 (T-SQL).
--- Destino: esquema vacío de pruebas; no es una migración del código existente.
--- No crea BD, roles, extensiones, funciones, triggers ni datos de ejemplo.
--- Reglas entre filas, autoridad, transiciones e inmutabilidad: modelo_relacional.md.
--- DATETIME2(6) representa fecha y hora sin zona horaria, con precisión de microsegundos.
--- Identificadores: NVARCHAR(200); valores de catálogo: NVARCHAR(32).
--- Los valores numéricos se almacenan como DECIMAL(28,10), con precisión finita.
--- Se usa una intercalación binaria en identificadores y códigos para distinguir mayúsculas.
--- Seleccionar una base de datos con el esquema vacío antes de ejecutar.
-
--- Opciones requeridas por SQL Server para los índices filtrados.
+﻿-- Opciones requeridas por SQL Server para los índices filtrados.
 SET ANSI_NULLS ON;
 SET ANSI_PADDING ON;
 SET ANSI_WARNINGS ON;
