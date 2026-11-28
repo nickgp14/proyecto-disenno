@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de laboratorios: turnos, reservas y cierres.">
+  <title>Laboratorios · Escuela de Computación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="datos_demo.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">L</span><span>Laboratorios<small>Escuela de Computación</small></span></a>
+    <div class="identity"><label for="identidad">Perfil de demostración</label><select id="identidad" aria-describedby="identidad-ayuda"></select><small id="identidad-ayuda">Cambiar de perfil restablece los datos.</small></div>
+    <button id="reiniciar" class="secondary" type="button">Restablecer datos</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar"><p class="eyebrow">TAREAS</p><p id="rol-contexto"></p><nav id="navegacion" aria-label="Tareas disponibles"></nav></aside>
+    <main id="contenido" tabindex="-1"></main>
+  </div>
+  <div id="anuncio" class="sr-only" role="status" aria-live="polite"></div>
+  <noscript><p class="notice">Activa JavaScript para utilizar la interfaz.</p></noscript>
+</body>
+</html>
