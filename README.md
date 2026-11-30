@@ -1,3 +1,4 @@
+
 # Sistema de laboratorios — Escuela de Computación
 Requiere Python 3.10+; ejecutar desde la raíz del repositorio.
 Crear entorno: `python -m venv .venv` (si corresponde, usar `python3` o `py`).

@@ -54,4 +54,6 @@ CU-03 muestra el estado del cierre automático del mes anterior, las horas regul
 
 La presentación utiliza HTML, CSS y JavaScript, con datos de demostración separados de la vista. De acuerdo con Clean Architecture y Humble Object, la interfaz presenta resultados sin acceder a los repositorios ni reimplementar las reglas de negocio del núcleo. Se abre desde `src/presentation/index.html`, sin instalación ni compilación.
 
+
 El perfil de demostración permite recorrer las cuatro identidades. Los controles de escenarios muestran respuestas preparadas; no autentican usuarios, no persisten registros ni conectan con PostgreSQL, el directorio institucional o Becas/Planilla. Los demás procesos se representan mediante pantallas y vistas previas. El cierre temporal puede simularse, pero no se incorpora una operación manual de cierre ni de pago.
+
