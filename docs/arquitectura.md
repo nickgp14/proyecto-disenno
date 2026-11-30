@@ -7,7 +7,7 @@ El sistema utiliza **Clean Architecture**, con el enfoque de **Ports & Adapters 
 | Capa | Ubicación | Responsabilidad |
 | :--- | :--- | :--- |
 | **Presentación** | `src/presentation/` | Interfaz HTML/CSS/JavaScript por rol. En esta entrega es una maqueta interactiva con datos de demostración. |
-| **Aplicación** | `src/application/` | Orquesta CU-01, CU-02 y CU-03 mediante interactores y DTO de entrada y respuesta. |
+| **Aplicación** | `src/application/` | Orquesta CU-01 y CU-02 mediante interactores y DTO. CU-03 está diseñado y existe en otras referencias locales, pendiente de integración en `kenni`. |
 | **Dominio** | `src/domain/` | Entidades, Value Objects, invariantes, políticas, excepciones y puertos. |
 | **Infraestructura** | `src/infrastructure/` | Implementa puertos mediante repositorios en memoria, reloj y exportador CSV. El adaptador PostgreSQL y la integración institucional corresponden al diseño previsto. |
 
@@ -41,7 +41,3 @@ flowchart TD
 | QA-03 Mantenibilidad y capacidad de prueba | Puertos, adaptadores, `PoliticaTarifas` configurable y dependencias inyectadas; verificar con dobles y funciones de aptitud. |
 
 La arquitectura no garantiza por sí sola las metas de desempeño y disponibilidad; deben validarse en el entorno del TEC.
-
-## Verificación arquitectónica
-
-En `tests/fitness/test_fitness_architecture.py` se definen dos funciones de aptitud: prohibir dependencias del dominio hacia capas externas y revisar el encapsulamiento de las entidades (atributos públicos y setters convencionales). Cada una incluye una prueba con una violación intencional. Estas comprobaciones apoyan, pero no sustituyen, la revisión del dominio rico y los contratos.
