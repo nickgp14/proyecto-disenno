@@ -58,7 +58,3 @@ El perfil de demostración permite recorrer las cuatro identidades. Los controle
 
 Se verificaron la sintaxis de los archivos JavaScript, la generación de las vistas por rol, los resultados de los tres casos de uso con datos preparados y la conservación del cierre ante otra solicitud. La revisión de contraste de ocho pares principales obtuvo un mínimo de 5,43:1. Queda pendiente la comprobación visual en navegador, móvil, teclado y zoom al 200 %, así como la evaluación de usabilidad con usuarios. La maqueta no acredita el desempeño, disponibilidad o cumplimiento de los contratos del núcleo.
 
-## Referencias
-
-- Enunciado del proyecto, entregables A.14 y B; contratos CU-01, CU-02 y CU-03; atributos QA-01, QA-02 y QA-03.
-- Apuntes de IC-6821: `03_Conceptos_Fundamentales_UX_UI_Usabilidad.pdf` (pp. 4–7 y 10–12); `04_Heuristicas_y_Leyes_de_Diseno.pdf` (pp. 3–9 y 11–16); `07_Componentes_UI_y_Software_de_Diseno.pdf` (pp. 3–16, 21–26 y 30–43); `02_De_requerimientos_al_disenno.pdf` (pp. 11–16).
