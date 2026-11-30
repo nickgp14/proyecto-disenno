@@ -1,6 +1,4 @@
-/* Presentación local: navegación, formularios y estados de respuestas preparadas.
- * No importa el núcleo, consulta repositorios ni decide reglas del dominio.
- */
+
 (() => {
   'use strict';
   const D = window.DEMO;

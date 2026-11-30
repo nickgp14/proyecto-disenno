@@ -1,6 +1,6 @@
 # A.15 Diseño de Base de Datos
 
-El modelo relacional utiliza PostgreSQL 14 y cubre los cuatro pilares del sistema. Se conserva el diseño de 27 tablas del repositorio, ajustando el DDL al motor exigido. La persistencia corresponde al diseño previsto; el núcleo ejecutable utiliza repositorios en memoria y la interfaz no requiere conexión a la base de datos.
+Definición completa: [esquema_base_disenno.sql](esquema_base_disenno.sql).
 
 ## Organización del modelo
 
@@ -291,7 +291,7 @@ erDiagram
 | Tarifas y topes | Valores no negativos de tarifas/recargo, tope positivo y períodos de vigencia válidos. El recargo se guarda como fracción (0.20 = 20 %). |
 | Cierre | Período único, detalle único por asistente, horas reales = horas pagables + excedentes, parámetros y marcas de origen conservados en tramos; archivo asociado al cierre. Los avisos y constancias se registran por separado del resultado inmutable. |
 
-Las reglas que involucran varias filas (traslapes, acumulados semanales, cobertura, permisos, vigencias sin solapamiento, coherencia entre marcas y asignaciones, inmutabilidad de cierres y notificaciones) requieren validación mediante el dominio y las transacciones de los adaptadores de persistencia. No están garantizadas únicamente por las restricciones del DDL. En concurrencia, la verificación y escritura deben formar parte de una misma operación consistente; ante conflicto, no se confirma una asignación, reserva o cierre inválido. Los índices de consulta apoyan QA-01 y las transacciones apoyan QA-02; las metas se evalúan por separado.
+Las reglas que involucran varias filas (traslapes, acumulados semanales, cobertura, permisos, vigencias sin solapamiento, coherencia entre marcas y asignaciones, inmutabilidad de cierres y notificaciones) requieren validación mediante el dominio y las transacciones de los adaptadores de persistencia. No están garantizadas únicamente por las restricciones del DDL. Los índices de consulta apoyan QA-01 y las transacciones apoyan QA-02; las metas se evalúan por separado.
 
 ## Correspondencia con el núcleo ejecutable
 
