@@ -418,20 +418,18 @@ classDiagram
         +esta_contenida_en(otra: FranjaHoraria) bool
     }
 
+    %% Enumeraciones (Value Objects)
     class CategoriaAsistente {
-        <<enumeration>>
         CATEGORIA_1
         CATEGORIA_2
     }
 
     class EstadoMaquina {
-        <<enumeration>>
         EN_SERVICIO
         FUERA_DE_SERVICIO
     }
 
     class EstadoReserva {
-        <<enumeration>>
         ACTIVA
         COMPLETADA
         CANCELADA
@@ -557,7 +555,7 @@ sequenceDiagram
     ARepo-->>UC: Asistente
 
     Note over UC: Valida que asistente exista y esté activo
-    Note over UC: Crea FranjaHoraria (valida inicio < fin)
+    Note over UC: Crea FranjaHoraria (valida inicio anterior a fin)
     Note over UC: Valida disponibilidad declarada (o consentimiento)
 
     UC->>TRepo: obtener_todos_por_asistente(asistente_id)
@@ -566,7 +564,7 @@ sequenceDiagram
 
     UC->>TRepo: obtener_turnos_asistente_en_semana(asistente_id, fecha)
     TRepo-->>UC: List~Turno~
-    Note over UC: Valida que horas acumuladas + nuevo turno <= tope semanal
+    Note over UC: Valida que horas acumuladas + nuevo turno no exceda el tope semanal
 
     UC->>Turno: new Turno(id, lab_id, asistente_id, franja)
     Turno-->>UC: turno_instanciado
@@ -616,7 +614,7 @@ sequenceDiagram
     Note over UC: Verifica no traslape en máquina (auto-libera si hubo no-show previo)
 
     UC->>Reserva: new Reserva(id, est_id, maq_id, lab_id, franja)
-    Note over Reserva: Invariante: duración <= 2.0 horas
+    Note over Reserva: Invariante: duración máxima 2.0 horas
     Reserva-->>UC: reserva_instanciada
 
     UC->>RRepo: guardar(reserva)
@@ -650,7 +648,7 @@ sequenceDiagram
     loop Por cada asistente
         UC->>MRepo: obtener_por_asistente_en_periodo(asistente_id, mes, anio)
         MRepo-->>UC: List~MarcaAsistencia~
-        Note over UC: Procesa marcas reales (entrada/salida con celular)<br/>Agrupa por semana ISO para tope de beca.<br/>Aplica recargo si >= 18:00 o sábado/domingo.<br/>Horas sobre tope quedan sin pago ($0).
+        Note over UC: Procesa marcas reales (entrada/salida con celular)<br/>Agrupa por semana ISO para tope de beca.<br/>Aplica recargo si inicia a las 18:00 o después, o fin de semana.<br/>Horas sobre tope quedan sin pago ($0).
     end
 
     UC->>Cierre: new CierreMes(id, mes, anio, fecha, detalles)
