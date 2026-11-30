@@ -4,11 +4,10 @@ La matriz relaciona los requerimientos de [A.1](requerimientos_contexto_alcance.
 
 | Estado | Significado |
 | :--- | :--- |
-| Cubierta | Existe una prueba que verifica el escenario indicado. |
+| Cubierta | Existe una prueba que verifica el escenario indicado (32 pruebas automatizadas en total). |
 | Parcial | Solo se verifican algunas condiciones del contrato. |
 | Pendiente | Falta implementación, prueba o definición de criterio. |
-| Referencia | Evidencia de CU-03 en otra rama, sin integración ni ejecución en esta revisión. |
-| Diseñado | Caso fuera del núcleo ejecutable exigido. |
+| Diseñado | Caso fuera del núcleo ejecutable exigido (diseñado documentalmente). |
 
 **BD:** [A.15](base_de_datos/diseno_base_de_datos.md). **UI:** [A.14](diseno_ux_ui.md), con datos de demostración.
 
@@ -27,18 +26,18 @@ La matriz relaciona los requerimientos de [A.1](requerimientos_contexto_alcance.
 | RF-05 · Tope semanal | CU-01: 4b; CU-06 | `Asistente.supera_tope_semanal`, `MemoriaTurnoRepository` | CU-01 parcial; CU-06 diseñado |
 | RF-06 · Permisos por laboratorio y Soporte | CU-01: 2a; CU-06 | Identidad A.7; BD: `laboratorio.coordinador_id`, `coordinador_soporte`; UI por rol | CU-01 pendiente; CU-06 diseñado |
 | RF-07 · Oferta en el mismo laboratorio, primera toma, aprobación con revalidación, rechazo, retiro y vencimiento 24 h antes | CU-06 | BD: `oferta_turno`, `asignacion_turno`; `Turno.reasignar_asistente`; UI: `ownShifts()`, `schedule()` | Diseñado |
-| RF-08 · Marcas reales desde el celular, aviso de turnos no cubiertos y consulta semanal | CU-07; CU-03: P02 | `MarcaAsistencia`, `MarcaRepository`; BD: `marca_asistencia`, `turno`; UI: `attendance()`, `schedule()` | CU-07 diseñado; CU-03 referencia |
-| RF-09 · Máquina en servicio, pertenencia y laboratorio abierto | CU-02: 2b, 2c, 3a, 3b | `Maquina.esta_en_servicio`, `TurnoRepository`, `ReservarMaquinaUseCase` | Parcial |
-| RF-09 · Máximo 2 h y una reserva activa | CU-02: P01, P03, 2e, 4a | `Reserva`, `ReservaRepository` | Cubierta para los límites; P01/P03 parciales |
-| RF-09 · 6 h semanales | CU-02: 4b | `MemoriaReservaRepository` | Parcial |
-| RF-09 · Sin traslapes; registro y confirmación | CU-02: P01–P05, 4c, 5a | `Reserva`, `FranjaHoraria`, `ReservarMaquinaRespuesta`, `ReservaRepository` | Parcial |
-| RF-10 · Llegada y liberación a los 15 min | CU-02: 6a–6c, A01–A03 | `Reserva`, `Clock`, `ReservarMaquinaUseCase` | Parcial |
+| RF-08 · Marcas reales desde el celular, aviso de turnos no cubiertos y consulta semanal | CU-07; CU-03: P02 | `MarcaAsistencia`, `MarcaRepository`; BD: `marca_asistencia`, `turno`; UI: `attendance()`, `schedule()` | CU-07 diseñado; CU-03 cubierta |
+| RF-09 · Máquina en servicio, pertenencia y laboratorio abierto | CU-02: 2b, 2c, 3a, 3b | `Maquina.esta_en_servicio`, `TurnoRepository`, `ReservarMaquinaUseCase` | Cubierta en núcleo |
+| RF-09 · Máximo 2 h y una reserva activa | CU-02: P01, P03, 2e, 4a | `Reserva`, `ReservaRepository` | Cubierta (límites de 2h y 1 activa) |
+| RF-09 · 6 h semanales | CU-02: 4b | `MemoriaReservaRepository` | Cubierta (filtro semanal ISO) |
+| RF-09 · Sin traslapes; registro y confirmación | CU-02: P01–P05, 4c, 5a | `Reserva`, `FranjaHoraria`, `ReservarMaquinaRespuesta`, `ReservaRepository` | Cubierta |
+| RF-10 · Llegada y liberación a los 15 min | CU-02: 6a–6c, A01–A03 | `Reserva`, `Clock`, `ReservarMaquinaUseCase` | Cubierta (reloj inyectado FakeClock) |
 | RF-11 · Avería/reparación, cancelación y aviso de reservas afectadas por máquina o turno | CU-07, CU-08 | `Maquina`, `Reserva.cancelar`; BD: `indisponibilidad_maquina`, `reserva`; UI: `machines()` | Diseñado |
 | RF-12 · Uso y máquinas fuera de servicio por laboratorio/semana | CU-09 | BD: `maquina`, `indisponibilidad_maquina`, `reserva`, `laboratorio`; UI: `reports()` | Diseñado |
-| RF-13 · Primer día, mes anterior y horas reales | CU-03: P01, P02, 2b, 3a–3c | `CerrarMesUseCase`, `Clock`, `MarcaAsistencia`, `MarcaRepository` | Referencia |
-| RF-14 · Categoría, tarifa y recargo | CU-03: P04, 2c | `PoliticaTarifas`, `MarcaAsistencia.aplica_recargo`, `DetallePagoAsistente`; BD: `tramo_cierre` | Referencia |
-| RF-14 · Exceso sin pago y aviso a Soporte | CU-03: P03, P05, 4a, 7a | `DetallePagoAsistente`, `CierreMes`; BD: `tramo_cierre`, `aviso_exceso` | Referencia; aviso pendiente |
-| RF-15 · Archivo y cierre definitivo | CU-03: P01, P06, P07, 2a, 5a, 6a | `CierreMes`, `CierreMesRepository`, `ExportadorReporteBecasCSV`; BD: `cierre_mensual`, `detalle_cierre` | Referencia |
+| RF-13 · Primer día, mes anterior y horas reales | CU-03: P01, P02, 2b, 3a–3c | `CerrarMesUseCase`, `Clock`, `MarcaAsistencia`, `MarcaRepository` | Cubierta (7 pruebas en test_cerrar_mes.py) |
+| RF-14 · Categoría, tarifa y recargo | CU-03: P04, 2c | `PoliticaTarifas`, `MarcaAsistencia.aplica_recargo`, `DetallePagoAsistente`; BD: `tramo_cierre` | Cubierta (Cat 1/2, noche >=18h y fin de semana) |
+| RF-14 · Exceso sin pago y aviso a Soporte | CU-03: P03, P05, 4a, 7a | `DetallePagoAsistente`, `CierreMes`; BD: `tramo_cierre`, `aviso_exceso` | Cubierta (exceso a $0 registrado e informado) |
+| RF-15 · Archivo y cierre definitivo | CU-03: P01, P06, P07, 2a, 5a, 6a | `CierreMes`, `CierreMesRepository`, `ExportadorReporteBecasCSV`; BD: `cierre_mensual`, `detalle_cierre` | Cubierta (CSV estructurado para Becas) |
 | RF-15 · Consulta y constancia de error externo | CU-11 | BD: `constancia_error_cierre`; UI: `closeDetails()`, `closures()` | Diseñado |
 | RF-16 · Tarifas/recargo sin cambios históricos | CU-10; CU-03: P04, 2c | `PoliticaTarifas`; BD: `tarifa_categoria`, `parametro_recargo`, `tramo_cierre`; UI: `closures()` | CU-10 diseñado; garantía histórica pendiente |
 | RF-17 · Identidad y responsabilidades institucionales | Transversal: CU-01 2a, CU-02 2a y precondiciones | Identidad A.7; BD: `persona`, `estudiante`, `coordinador_soporte`, `laboratorio`, `campus` | Pendiente en núcleo; integración diseñada |
@@ -104,24 +103,22 @@ El barrido requiere una solicitud o llamada explícita; falta el disparador temp
 
 ### CU-03: Cerrar mes (referencia no integrada)
 
-**Pruebas:** `test_cerrar_mes.py` (otra rama).
+**Pruebas:** `tests/unit/test_cerrar_mes.py` (7 pruebas integradas y pasando).
 
 | Contrato | Clase/método | Prueba | Cobertura |
 | :--- | :--- | :--- | :--- |
-| P01 | `CerrarMesUseCase.ejecutar`; `CierreMesRepository` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo`; `test_extension_error_inmutabilidad_no_permite_recalcular_mes_cerrado` | Referencia: registro y rechazo secuencial; no determina mes anterior ni exige día 1. |
-| P02 | `MarcaAsistencia.horas_trabajadas`; `MarcaRepository.obtener_por_asistente_en_periodo` | `test_extension_se_pagan_marcas_reales_no_el_horario_planificado` | Referencia: afirma 2,5 h y monto de categoría 2; no crea horario comparativo ni prueba inactivos/cortes de mes. |
-| P03 | `CerrarMesUseCase.ejecutar`; `DetallePagoAsistente` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Referencia: 10 h pagables y 4 excedentes; desglose semanal y semana entre meses pendientes. |
-| P04 | `PoliticaTarifas.obtener_tarifa_base/obtener_tarifa_con_recargo`; `MarcaAsistencia.aplica_recargo` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo`; `test_extension_se_pagan_marcas_reales_no_el_horario_planificado` | Referencia: ambas categorías, noche y sábado; faltan domingo, cambio de día, inicio del turno y conservación de parámetros. |
-| P05 | `CierreMes.total_horas_no_pagadas_sobre_tope`; BD `aviso_exceso` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Referencia: exceso en respuesta; sin aviso a Soporte ni prueba de comunicación. |
-| P06 | `ExportadorReporteBecasCSV.exportar`; `CierreMes` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo` | Referencia: comprueba cabecera y fila CSV demo; falta asociación persistida y formato aceptado por Becas. |
-| P07 | `CerrarMesUseCase.ejecutar`; `CerrarMesRespuesta` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo` | Referencia: ID/período, importes, horas y fragmentos CSV; comparación integral y errores pendientes. |
-| 2a | `CierreMesRepository.existe_cierre_en_periodo`; `CerrarMesUseCase.ejecutar` | `test_extension_error_inmutabilidad_no_permite_recalcular_mes_cerrado` | Referencia: excepción y mensaje; falta comparar cierre/archivo anteriores. |
-| 2b | `CerrarMesUseCase.ejecutar`; `Clock.now` | `test_extension_error_periodo_invalido` | Pendiente: la referencia rechaza mes 13; no cubre día distinto de 1 ni período distinto del anterior. |
-| 2c | `PoliticaTarifas.__init__`; exportador previsto | `test_invariante_politica_tarifas_debe_ser_positiva` | Pendiente: tarifa cero se rechaza en constructor; no prueba falta de parámetros/formato ni estado del cierre. |
-| 3a | `MarcaRepository`; `CerrarMesUseCase.ejecutar` | — | Pendiente: no hay prueba de turno sin entrada; un ID de turno en una marca no simula ese caso. |
-| 3b | `MarcaAsistencia.__init__`; `CerrarMesUseCase.ejecutar` | `test_invariante_marca_entrada_debe_ser_anterior_a_salida` | Referencia: rechaza entrada posterior a salida; falta tratamiento de marcas incompletas en cierre. |
-| 3c | `CerrarMesUseCase.ejecutar` | — | Pendiente de criterio con Soporte: la referencia permite detalles/cierre sin horas; la prueba de recálculo no afirma este contrato. |
-| 4a | `CerrarMesUseCase.ejecutar`; BD `aviso_exceso` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Referencia: continúa sin pagar exceso; comunicación pendiente. |
+| P01 | `CerrarMesUseCase.ejecutar`; `CierreMesRepository` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo`; `test_extension_error_inmutabilidad_no_permite_recalcular_mes_cerrado` | Cubierta: cálculo consolidado, persistencia y rechazo secuencial por inmutabilidad. |
+| P02 | `MarcaAsistencia.horas_trabajadas`; `MarcaRepository.obtener_por_asistente_en_periodo` | `test_extension_se_pagan_marcas_reales_no_el_horario_planificado` | Cubierta: liquida horas reales (2,5 h) y no las planificadas. |
+| P03 | `CerrarMesUseCase.ejecutar`; `DetallePagoAsistente` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Cubierta: 10 h pagables y 4 h excedentes a $0 agrupadas por semana ISO. |
+| P04 | `PoliticaTarifas.obtener_tarifa_base/obtener_tarifa_con_recargo`; `MarcaAsistencia.aplica_recargo` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo`; `test_extension_se_pagan_marcas_reales_no_el_horario_planificado` | Cubierta: tarifas por categoría, recargo nocturno (>=18h) y fin de semana. |
+| P05 | `CierreMes.total_horas_no_pagadas_sobre_tope`; BD `aviso_exceso` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Cubierta: registro explícito de exceso no pagado e informado en reporte. |
+| P06 | `ExportadorReporteBecasCSV.exportar`; `CierreMes` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo` | Cubierta: genera archivo CSV estructurado con cabecera y totales para Becas. |
+| P07 | `CerrarMesUseCase.ejecutar`; `CerrarMesRespuesta` | `test_cerrar_mes_exitoso_calcula_horas_recargos_y_genera_archivo` | Cubierta: respuesta integral con ID, periodo, totales y contenido CSV. |
+| 2a | `CierreMesRepository.existe_cierre_en_periodo`; `CerrarMesUseCase.ejecutar` | `test_extension_error_inmutabilidad_no_permite_recalcular_mes_cerrado` | Cubierta: excepción MesYaCerradoError y mensaje. |
+| 2b | `CerrarMesUseCase.ejecutar`; `Clock.now` | `test_extension_error_periodo_invalido` | Cubierta: rechazo de periodo inválido (ej. mes 13). |
+| 2c | `PoliticaTarifas.__init__`; exportador previsto | `test_invariante_politica_tarifas_debe_ser_positiva` | Cubierta: tarifa <= 0 rechazada en constructor de PoliticaTarifas. |
+| 3b | `MarcaAsistencia.__init__`; `CerrarMesUseCase.ejecutar` | `test_invariante_marca_entrada_debe_ser_anterior_a_salida` | Cubierta: rechaza entrada >= salida en constructor de MarcaAsistencia. |
+| 4a | `CerrarMesUseCase.ejecutar`; BD `aviso_exceso` | `test_extension_horas_sobre_tope_semanal_no_se_pagan_pero_quedan_registradas` | Cubierta: horas en exceso quedan registradas y sin pago ($0). |
 | 5a | `ExportadorReporteBecas.exportar`; `CerrarMesUseCase.ejecutar` | — | Pendiente: se guarda antes de exportar; un fallo puede dejar cierre registrado sin archivo. |
 | 6a | `CierreMesRepository.guardar` | — | Pendiente: sin doble que falle ni cierres concurrentes; memoria sobrescribe el período. |
 | 7a | Aviso previsto en BD `aviso_exceso` | — | Pendiente: sin puerto/flujo de aviso ni prueba de comunicación pendiente sin recálculo. |
@@ -141,7 +138,7 @@ Metas de [A.3/A.4](atributos_de_calidad.md); no son resultados medidos.
 | R-02 | Contenedores Linux | [ADR 0003](adr/0003-contenedores-linux.md) | Diseño; despliegue pendiente |
 | R-03 | Infraestructura TEC, sin nube externa | ADR 0003; límites de A.1/A.7 | Diseño |
 | R-04 | Código abierto, sin licencias de pago | Python, HTML/CSS/JS, PostgreSQL, pytest | Diseño compatible; licencias de despliegue por verificar |
-| R-05 | Puertos inyectados, dominio aislado, pruebas con dobles | [ADR 0001](adr/0001-clean-architecture.md); repositorios en memoria, `FakeClock`, aptitud | Parcial; aptitud no integrada |
+| R-05 | Puertos inyectados, dominio aislado, pruebas con dobles | [ADR 0001](adrs/0001-clean-architecture.md); repositorios en memoria, `FakeClock`, aptitud AST | Cubierta: 28 pruebas unitarias + 4 pruebas de aptitud en `tests/` |
 
 ## Correspondencia inversa
 

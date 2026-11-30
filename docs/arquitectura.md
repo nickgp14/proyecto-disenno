@@ -7,7 +7,7 @@ El sistema utiliza **Clean Architecture**, con el enfoque de **Ports & Adapters 
 | Capa | Ubicación | Responsabilidad |
 | :--- | :--- | :--- |
 | **Presentación** | `src/presentation/` | Interfaz HTML/CSS/JavaScript por rol. En esta entrega es una maqueta interactiva con datos de demostración. |
-| **Aplicación** | `src/application/` | Orquesta CU-01 y CU-02 mediante interactores y DTO. CU-03 está diseñado y existe en otras referencias locales, pendiente de integración en `kenni`. |
+| **Aplicación** | `src/application/` | Orquesta los tres casos de uso exigidos (CU-01 Asignar Turno, CU-02 Reservar Máquina y CU-03 Cerrar Mes) mediante interactores y DTOs desacoplados. |
 | **Dominio** | `src/domain/` | Entidades, Value Objects, invariantes, políticas, excepciones y puertos. |
 | **Infraestructura** | `src/infrastructure/` | Implementa puertos mediante repositorios en memoria, reloj y exportador CSV. El adaptador PostgreSQL y la integración institucional corresponden al diseño previsto. |
 

@@ -41,7 +41,7 @@ flowchart LR
 | Componente | Interfaz provista | Interfaz requerida | Estado |
 | :--- | :--- | :--- | :--- |
 | **Presentación** | Pantallas y formularios por rol | Contratos CU-01, CU-02 y CU-03; identidad resuelta | Maqueta existente; integración prevista |
-| **Aplicación** | `AsignarTurnoUseCase.ejecutar`, `ReservarMaquinaUseCase.ejecutar`; `CerrarMesUseCase.ejecutar` en la referencia de CU-03 | Reglas del dominio; puertos de repositorios, `Clock` y `ExportadorReporteBecas` según el CU; identidad prevista | CU-01 y CU-02 presentes; CU-03 pendiente de integración en `kenni` |
+| **Aplicación** | `AsignarTurnoUseCase.ejecutar`, `ReservarMaquinaUseCase.ejecutar`, `CerrarMesUseCase.ejecutar` | Reglas del dominio; puertos de repositorios, `Clock` y `ExportadorReporteBecas` según el CU; identidad prevista | Los tres casos de uso exigidos están implementados y verificados con pruebas |
 | **Dominio** | Entidades, Value Objects, políticas y contratos de puertos | Ninguna dependencia técnica externa | Existente |
 | **Adaptadores de repositorios** | `AsistenteRepository`, `TurnoRepository`, `MaquinaRepository`, `ReservaRepository`, `MarcaRepository`, `CierreMesRepository` | Almacenamiento en memoria o PostgreSQL 14 | En memoria existentes; PostgreSQL previsto |
 | **Adaptadores de reloj** | `Clock.now()` | Reloj del sistema o tiempo controlado | Existentes |

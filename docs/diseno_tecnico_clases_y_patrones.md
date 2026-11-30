@@ -286,6 +286,23 @@ sequenceDiagram
 
 ---
 
+# A.12 Evaluación Grupal (Coevaluación de Equipo)
+
+El proyecto fue desarrollado en un equipo de dos personas (Nicole y Kenni), asumiendo la carga de un proyecto originalmente contemplado para tres integrantes. La dinámica de trabajo se organizó mediante ramas independientes en Git (`nicole` y `kenni`), integración continua y revisiones de código mediante Pull Requests hacia `main`.
+
+### Matriz de Coevaluación de Desempeño (Escala 1 a 5)
+*Criterios: 5 = Excelente, 4 = Muy Bueno, 3 = Aceptable, 2 = Deficiente, 1 = No cumplió.*
+
+| Integrante | Rol Principal | Cumplimiento y Plazos (1-5) | Calidad Técnica (1-5) | Comunicación y Coordinación (1-5) | Iniciativa y Colaboración (1-5) | Nota Coevaluación (Base 100) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Nicole** *(Autoevaluación)* | Core Backend, Dominio Rico, Casos de Uso, Pruebas Unitarias y Fitness Functions | 5 | 5 | 5 | 5 | **100%** |
+| **Kenni** *(Evaluado por Nicole)* | Documentación de Diseño, Atributos de Calidad, Diseño UX/UI, Frontend y Base de Datos | 5 | 5 | 5 | 5 | **100%** |
+
+### Justificación Cualitativa del Trabajo en Equipo (Aporte de Nicole):
+> *"A pesar de ser solo dos integrantes en un proyecto dimensionado para tres, logramos un reparto equilibrado y altamente sinérgico. Kenni asumió con gran proactividad la especificación de atributos de calidad (alineándolos a la perfección con la arquitectura de código), el prototipo visual de Frontend y el diseño de base de datos. La comunicación fue constante, fluida y transparente en cada integración de ramas, resolviendo los requerimientos dentro de los plazos establecidos para la entrega."*
+
+---
+
 # A.13 Bitácora Individual de Trabajo (Nicole)
 
 * **Rol en el equipo:** Persona 1 — Responsable del Núcleo Ejecutable, Dominio Rico, Casos de Uso, Pruebas Unitarias y Funciones de Aptitud.
