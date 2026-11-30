@@ -5,8 +5,8 @@
 **Escuela:** Escuela de Computación  
 **Curso:** Diseño de Software (IC-6821)  
 **Equipo de Trabajo:**
-- **Nicole Gamboa** (Persona 1 — Núcleo ejecutable, dominio rico, pruebas unitarias y de aptitud)
-- **Kenni González Blandón** (Persona 2 — Diseño del sistema, especificación, arquitectura, base de datos y UX/UI)
+- **Nicole Gamboa Padilla** 
+- **Kenni González Blandón** 
 
 **Fecha de Entrega:** 30 de Noviembre de 2026  
 
@@ -725,14 +725,14 @@ Relación formal entre los 17 requerimientos funcionales, casos de uso, contrato
 
 ## A.12 Evaluación Grupal y Coevaluación
 
-El proyecto fue desarrollado exitosamente por un equipo de dos personas (**Nicole Gamboa** y **Kenni González Blandón**), asumiendo y completando la totalidad del alcance de un proyecto originalmente contemplado para tres integrantes, mediante ramas independientes en Git (`nicole` y `kenni`) y Pull Requests integrados hacia `main`.
+El proyecto fue desarrollado exitosamente por un equipo de dos personas (**Nicole Gamboa Padilla** y **Kenni González Blandón**), asumiendo y completando la totalidad del alcance de un proyecto originalmente contemplado para tres integrantes, mediante ramas independientes en Git (`nicole` y `kenni`) y Pull Requests integrados hacia `main`.
 
 ### Matriz de Coevaluación de Desempeño (Escala 1 a 5)
 *Criterios: 5 = Excelente, 4 = Muy Bueno, 3 = Aceptable, 2 = Deficiente, 1 = No cumplió.*
 
 | Integrante | Rol Principal | Cumplimiento y Plazos (1-5) | Calidad Técnica (1-5) | Comunicación y Coordinación (1-5) | Iniciativa y Colaboración (1-5) | Nota Coevaluación (Base 100) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Nicole Gamboa** | Persona 1 — Núcleo ejecutable, Dominio Rico, 3 Casos de Uso (CU-01, CU-02, CU-03), 28 pruebas unitarias, 4 funciones de aptitud (AST) y diagramas técnicos A.8–A.10. | 5 | 5 | 5 | 5 | **100%** |
+| **Nicole Gamboa Padilla** | Persona 1 — Núcleo ejecutable, Dominio Rico, 3 Casos de Uso (CU-01, CU-02, CU-03), 28 pruebas unitarias, 4 funciones de aptitud (AST) y diagramas técnicos A.8–A.10. | 5 | 5 | 5 | 5 | **100%** |
 | **Kenni González Blandón** | Persona 2 — Diseño del sistema, Especificación formal de Casos de Uso, Atributos de Calidad, Arquitectura y ADRs, Componentes, Base de Datos PostgreSQL 14, Maqueta y Justificación UX/UI (A.14), y Trazabilidad (A.11). | 5 | 5 | 5 | 5 | **100%** |
 
 ### Valoración Conjunta del Trabajo en Equipo
@@ -746,7 +746,7 @@ La distribución del trabajo separó de forma sinérgica la especificación y di
 
 ## A.13 Bitácoras Individuales de Trabajo
 
-### 1. Bitácora Individual de Trabajo · Nicole Gamboa
+### 1. Bitácora Individual de Trabajo · Nicole Gamboa Padilla
 * **Rol en el equipo:** Persona 1 — Responsable del Núcleo Ejecutable, Dominio Rico, Casos de Uso, Pruebas Unitarias y Funciones de Aptitud.
 
 | Fecha | Horas | Tareas Realizadas y Aportes | Commits Asociados |
