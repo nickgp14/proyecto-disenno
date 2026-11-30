@@ -20,10 +20,10 @@ CU-03 muestra el estado del cierre automático del mes anterior, las horas regul
 ## Guía gráfica y accesibilidad
 
 - Se utiliza una tipografía del sistema de 16 px para el texto general, con títulos jerárquicos y espaciado uniforme.
-- El fondo gris claro distingue las áreas libres de los paneles blancos; la navegación y los estados vacíos tienen superficies diferenciadas. El verde identifica la acción principal y los estados incluyen etiquetas textuales, sin depender únicamente del color.
+- El fondo claro con matiz violeta distingue las áreas libres de los paneles blancos; la navegación y los estados vacíos tienen superficies diferenciadas. El morado (`--primary: #6940a5`) identifica la acción principal y los estados incluyen etiquetas textuales, sin depender únicamente del color.
 - Los formularios utilizan etiquetas asociadas, listas de selección, controles de fecha y hora y botones con nombres claros. Las tablas presentan encabezados y unidades, con los valores numéricos alineados a la derecha.
 - El diseño es responsivo, con una columna en pantallas pequeñas y distribuciones de dos columnas cuando hay espacio suficiente. Los controles tienen un mínimo declarado de 44 px y los botones de asistencia 64 px para facilitar el uso táctil.
-- Se incluyen navegación por teclado, foco visible, enlace para saltar al contenido y mensajes de estado. Las combinaciones principales de texto y fondo revisadas superan la referencia de contraste 4,5:1 estudiada en clase.
+- Se incluyen navegación por teclado, foco visible, enlace para saltar al contenido y mensajes de estado. Los ocho pares de texto y fondo indicados en la verificación estática superan la referencia de contraste 4,5:1 estudiada en clase; esto no acredita toda la accesibilidad de la interfaz.
 
 ## Justificación del diseño
 
@@ -54,11 +54,4 @@ CU-03 muestra el estado del cierre automático del mes anterior, las horas regul
 
 La presentación utiliza HTML, CSS y JavaScript, con datos de demostración separados de la vista. De acuerdo con Clean Architecture y Humble Object, la interfaz presenta resultados sin acceder a los repositorios ni reimplementar las reglas de negocio del núcleo. Se abre desde `src/presentation/index.html`, sin instalación ni compilación.
 
-El perfil de demostración permite recorrer las cuatro identidades. Los controles de escenarios muestran respuestas preparadas; no autentican usuarios, no persisten registros ni conectan con PostgreSQL, el directorio institucional o Becas/Planilla. Los demás procesos se representan mediante pantallas y vistas previas. El cierre temporal puede simularse, pero no se incorpora una operación manual de cierre ni de pago. El formato CSV institucional queda pendiente de confirmación.
-
-Se verificaron la sintaxis de los archivos JavaScript, la generación de las vistas por rol, los resultados de los tres casos de uso con datos preparados y la conservación del cierre ante otra solicitud. La revisión de contraste de ocho pares principales obtuvo un mínimo de 5,43:1. Queda pendiente la comprobación visual en navegador, móvil, teclado y zoom al 200 %, así como la evaluación de usabilidad con usuarios. La maqueta no acredita el desempeño, disponibilidad o cumplimiento de los contratos del núcleo.
-
-## Referencias
-
-- Enunciado del proyecto, entregables A.14 y B; contratos CU-01, CU-02 y CU-03; atributos QA-01, QA-02 y QA-03.
-- Apuntes de IC-6821: `03_Conceptos_Fundamentales_UX_UI_Usabilidad.pdf` (pp. 4–7 y 10–12); `04_Heuristicas_y_Leyes_de_Diseno.pdf` (pp. 3–9 y 11–16); `07_Componentes_UI_y_Software_de_Diseno.pdf` (pp. 3–16, 21–26 y 30–43); `02_De_requerimientos_al_disenno.pdf` (pp. 11–16).
+El perfil de demostración permite recorrer las cuatro identidades. Los controles de escenarios muestran respuestas preparadas; no autentican usuarios, no persisten registros ni conectan con PostgreSQL, el directorio institucional o Becas/Planilla. Los demás procesos se representan mediante pantallas y vistas previas. El cierre temporal puede simularse, pero no se incorpora una operación manual de cierre ni de pago.
