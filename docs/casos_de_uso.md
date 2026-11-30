@@ -1,7 +1,5 @@
 # A.2 Casos de Uso
 
-El núcleo ejecutable comprende CU-01, CU-02 y CU-03. Los contratos establecen las obligaciones del sistema según el enunciado; las precondiciones describen el estado inicial, las poscondiciones el resultado verificable y las extensiones los flujos alternativos y de error.
-
 ## Catálogo de casos de uso
 
 | ID | Caso de uso | Actor principal | Requerimientos | Alcance |
@@ -50,7 +48,7 @@ Los CU-04 a CU-11 identifican el resto del alcance, sin exigir su programación.
 | P03 | Turno asociado al laboratorio indicado. | Pendiente: no se verifica el laboratorio persistido. |
 | P04 | Turno asociado a un único asistente, el solicitado. | Éxito CU-01 e invariante sin responsable. |
 | P05 | Respuesta coherente con identificadores, franja y duración. | Parcial: ID, asistente y duración comprobados. |
-| P06 | Si se requirió consentimiento, se conserva la aceptación vinculada a la asignación. | Consentimiento positivo probado; registro de aceptación previsto, pendiente. |
+| P06 | Si se requirió consentimiento, se conserva la aceptación vinculada a la asignación. | Pendiente: la prueba positiva permite continuar, pero no acredita conservación de la aceptación. |
 
 ### Extensiones
 
@@ -99,7 +97,7 @@ Salvo indicación de continuar, el flujo termina sin asignación.
 | P01 | Reserva creada y guardada con el ID y franja solicitados. | Parcial: ID, persistencia y duración de 2 h comprobados. |
 | P02 | Reserva asociada al estudiante, máquina y laboratorio solicitados. | Pendiente: no se verifican las tres asociaciones. |
 | P03 | Estado ACTIVA y presencia inicial falsa. | Parcial: estado activo comprobado; presencia inicial pendiente. |
-| P04 | Franja comprometida sin cambiar el estado EN_SERVICIO de la máquina. | Prueba de máquina ocupada; revisar conservación del estado. |
+| P04 | Franja comprometida sin cambiar el estado EN_SERVICIO de la máquina. | Parcial: se rechaza otro traslape; falta afirmar que la máquina conserva EN_SERVICIO. |
 | P05 | Respuesta coherente con datos y estado de la reserva. | Parcial: ID, persistencia y duración de 2 h comprobados. |
 
 ### Extensiones
@@ -125,8 +123,8 @@ Salvo indicación de continuar, el flujo termina sin asignación.
 | ID | Condición y poscondición | Evidencia en pruebas actuales |
 | :--- | :--- | :--- |
 | 6a / A01-A02 | Al cumplirse 15 minutos desde el inicio, si continúa activa y sin presencia, pasa a LIBERADA_POR_NO_SHOW; se libera la franja y se conserva el historial. | Prueba de liberación a los 16 min; límite exacto pendiente. |
-| 6b / A03 | Antes de los 15 minutos sin llegada, conserva el estado activo. | Verificar prueba específica del límite inferior. |
-| 6c / A03 | Si hubo llegada válida antes del límite o no está activa, no se libera por inasistencia. | Registro de llegada; estado no activo por revisar. |
+| 6b / A03 | Antes de los 15 minutos sin llegada, conserva el estado activo. | Pendiente: no hay prueba de barrido antes del límite sin llegada. |
+| 6c / A03 | Si hubo llegada válida antes del límite o no está activa, no se libera por inasistencia. | Parcial: llegada a los 10 min y barrido a los 30 min; estado no activo sin prueba. |
 
 **Implementación:** ReservarMaquinaUseCase, Reserva, Maquina, FranjaHoraria, Clock, TurnoRepository y ReservaRepository. Pruebas: tests/unit/test_reservar_maquina.py. La ejecución automática del barrido requiere un disparador temporal en la integración prevista. La cancelación por avería o caída del turno se diseña en CU-07/CU-08 (RF-11); no se añade al flujo de creación de la reserva.
 
@@ -156,27 +154,25 @@ Salvo indicación de continuar, el flujo termina sin asignación.
 
 | ID | Poscondición de éxito | Evidencia en pruebas actuales |
 | :--- | :--- | :--- |
-| P01 | Se registra un único cierre definitivo del mes anterior. | Éxito e inmutabilidad CU-03; fecha/período automático pendiente. |
-| P02 | Se consolidan horas reales por asistente, no horas de horario. | Marcas reales; incluir caso de asistentes inactivos. |
-| P03 | Se conservan horas pagables y excedentes por semana, sin pagar exceso. | Prueba de exceso; semana que cruza mes pendiente. |
-| P04 | Se calcula importe con categoría, tarifa y recargo y se conservan parámetros usados. | Éxito CU-03; inicio planificado del turno y parámetros históricos pendientes. |
-| P05 | Se registra el exceso y se informa a Soporte. | Exceso registrado en el resultado; aviso pendiente. |
-| P06 | Se genera y asocia al cierre el archivo requerido por Becas. | CSV generado; conservación y formato institucional pendientes. |
-| P07 | Se devuelve un resultado coherente con cierre, detalles y archivo. | Éxito CU-03; consistencia ante fallo de exportación pendiente. |
+| P01 | Se registra un único cierre definitivo del mes anterior. | Referencia no integrada: éxito y rechazo de recálculo; fecha/período automático pendientes. |
+| P02 | Se consolidan horas reales por asistente, no horas de horario. | Referencia no integrada: marcas reales; falta probar asistentes inactivos y cortes de período. |
+| P03 | Se conservan horas pagables y excedentes por semana, sin pagar exceso. | Referencia no integrada: exceso agregado; no conserva desglose semanal ni considera la semana completa entre meses. |
+| P04 | Se calcula importe con categoría, tarifa y recargo y se conservan parámetros usados. | Referencia no integrada: usa entrada real para el recargo; inicio del turno, cambio de día y parámetros históricos pendientes. |
+| P05 | Se registra el exceso y se informa a Soporte. | Referencia no integrada: exceso en resultado; aviso no implementado. |
+| P06 | Se genera y asocia al cierre el archivo requerido por Becas. | Referencia no integrada: CSV devuelto, sin conservarlo en CierreMes; formato institucional no suministrado. |
+| P07 | Se devuelve un resultado coherente con cierre, detalles y archivo. | Referencia no integrada: aserciones parciales de respuesta; guarda antes de exportar, sin atomicidad. |
 
 ### Extensiones
 
 | ID | Condición y respuesta | Evidencia en pruebas actuales |
 | :--- | :--- | :--- |
-| 2a | Período cerrado: rechazar recálculo y conservar el resultado. | Mes ya cerrado. |
-| 2b | Evento fuera del primer día o período distinto del anterior: no confirmar cierre automático; tratamiento tardío por acordar. | Período inválido cubre rango; fecha requerida pendiente. |
-| 2c | Parámetro necesario o formato institucional no disponible: informar y no confirmar un resultado inventado. | Invariante de política; datos faltantes por revisar. |
-| 3a | Turno sin entrada: no contabilizar horas; la cobertura se gestiona en CU-07. Continuar. | Marcas reales; caso sin entrada por revisar. |
-| 3b | Marcas incompletas/inconsistentes: informar y no sustituir por horario; tratamiento formal por confirmar. | Invariante entrada/salida; cierre con datos incompletos pendiente. |
+| 2a | Período cerrado: rechazar recálculo y conservar el resultado. | Referencia no integrada: excepción por mes cerrado; comparación del resultado histórico pendiente. |
+| 2b | Evento fuera del primer día o período distinto del anterior: no confirmar cierre automático; tratamiento tardío por acordar. | Pendiente: la referencia solo prueba mes 13, no fecha del evento ni mes anterior. |
+| 2c | Parámetro necesario o formato institucional no disponible: informar y no confirmar un resultado inventado. | Pendiente: la referencia prueba tarifa cero, no parámetros o formato ausentes en el cierre. |
+| 3a | Turno sin entrada: no contabilizar horas; la cobertura se gestiona en CU-07. Continuar. | Pendiente: la prueba de marcas reales de la referencia no plantea un turno sin entrada. |
+| 3b | Marcas incompletas/inconsistentes: informar y no sustituir por horario; tratamiento formal por confirmar. | Referencia no integrada: constructor rechaza entrada posterior a salida; tratamiento dentro del cierre pendiente. |
 | 3c | No hay horas trabajadas: no inventar pagos; confirmar con Soporte si se genera cierre vacío. | Pendiente de criterio. |
-| 4a | Exceso semanal: registrar sin pago, continuar e informar a Soporte. | Exceso no pagado; aviso pendiente. |
+| 4a | Exceso semanal: registrar sin pago, continuar e informar a Soporte. | Referencia no integrada: exceso no pagado; aviso pendiente. |
 | 5a | Falla la exportación: no confirmar cierre parcial. | Pendiente. |
-| 6a | Falla el registro o compiten cierres: no confirmar resultados parciales o duplicados. | Mes ya cerrado; concurrencia y fallo de registro pendientes. |
+| 6a | Falla el registro o compiten cierres: no confirmar resultados parciales o duplicados. | Pendiente: el rechazo secuencial de mes cerrado en la referencia no prueba concurrencia ni fallo de registro. |
 | 7a | Falla el aviso: conservar el cierre y dejar comunicación pendiente; no recalcular. | Pendiente de diseño del aviso. |
-
-**Implementación:** CerrarMesUseCase, CerrarMesComando, CerrarMesRespuesta, CierreMes, MarcaAsistencia, Asistente, PoliticaTarifas, DetallePagoAsistente y ExportadorReporteBecas. Pruebas: tests/unit/test_cerrar_mes.py.
